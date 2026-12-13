@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#590913">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Northborough Grade 6B Travel Basketball player statistics, weekly results and season totals for the 2026–2027 regular season.">
+<title>Grade 6B Player Stats | Northborough Basketball</title>
+<link rel="icon" href="assets/nb-logo.png">
+<link rel="stylesheet" href="styles.css">
+<script src="data.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#stats">Skip to player stats</a>
+<main>
+<section class="hero" aria-labelledby="page-title">
+ <div class="court" aria-hidden="true"><div class="court-circle"></div><div class="court-key"></div></div>
+ <div class="hero-inner"><div class="hero-copy"><span class="eyebrow">2026–2027 REGULAR SEASON</span><h1 id="page-title">NORTHBOROUGH<br><span>GRADE 6B TRAVEL</span></h1></div>
+ <div class="hero-emblem" aria-hidden="true"><img src="assets/nb-logo.png" alt="" width="245" height="245"></div></div>
+</section>
+<div class="content">
+ <section id="stats" class="stats-section" aria-labelledby="stats-heading">
+  <button id="export" hidden class="outline-button" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg>Export CSV</button>
+  <div class="stats-panel">
+   <div class="toolbar"><h2 id="stats-heading">Statistics</h2><div class="toolbar-controls"><div class="segmented" role="group" aria-label="Stats period"><button type="button" id="season" aria-pressed="false">Regular season totals</button><button type="button" id="weekly" aria-pressed="true">By week</button></div><div id="week-control" class="week-picker"><button id="week-select" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="week-options" aria-label="Select week"><span id="week-label"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5"/></svg></button><div id="week-options" role="listbox" aria-label="Select week" hidden></div></div></div></div>
+   <div class="notice" id="empty-note"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/></svg><p><strong>Ready for the first stat lines.</strong> Weeks 1 and 2 are set up. Stats and team totals will appear as weekly data is added.</p></div>
+   <div class="table-wrap" tabindex="0" role="region" aria-label="Scrollable player statistics"><table><caption class="visually-hidden" id="table-caption">Player season totals for the 2026–2027 regular season</caption><thead><tr id="table-head"></tr></thead><tbody id="table-body"></tbody><tfoot id="table-foot"></tfoot></table></div>
+   <div class="table-bottom"><span id="row-count">10 players</span><span class="data-notes"><span>— = not recorded</span> <span>* = incomplete data</span></span></div>
+  </div>
+ </section>
+ <section class="legend" aria-label="Stat definitions"><dl id="stat-key"></dl></section>
+</div>
+</main>
+<footer><div><img src="assets/nb-logo.png" alt="" width="54" height="54"><p><strong>NORTHBOROUGH BASKETBALL</strong><span>Grade 6B Travel · 2026–2027 regular season</span></p></div><p class="page-credit">Page managed by Derek Luciani</p></footer>
+<div class="visually-hidden" aria-live="polite" id="announcement"></div>
+</body>
+</html>
