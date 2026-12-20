@@ -518,8 +518,13 @@ td.missing {
   color: #aaa0a3;
 }
 td.points {
-  font-weight: 400;
   color: var(--maroon);
+}
+.ratio-slash {
+  font-weight: 200;
+}
+tfoot .ratio-slash {
+  font-weight: 400;
 }
 tfoot th,
 tfoot td {

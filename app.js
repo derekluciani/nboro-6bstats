@@ -19,7 +19,7 @@
  const weeks = [...data.weeks].sort((a,b) => a.number-b.number);
  const hasStats = week => data.players.some(name => rawColumns.some(([key]) => recorded(week.stats[name]?.[key])));
  const latestWeek = weeks.filter(hasStats).at(-1) || weeks.at(-1);
- let mode = latestWeek ? 'weekly' : 'season', weekNumber = latestWeek?.number, sortKey = 'Player', sortDirection = 0;
+ let mode = latestWeek ? 'weekly' : 'season', weekNumber = latestWeek?.number, sortKey = 'PTS', sortDirection = -1;
  const weekLabel = week => week ? week.label + (week.opponent ? ' ('+week.opponent+')' : '') : 'Select week';
  // A missing weekly cell stays unknown. A season cell sums only supplied values
  // and is marked partial when any recorded week lacks that player's category.
@@ -36,7 +36,15 @@
  const display = cell => cell.text ?? (cell.value === null ? '—' : String(cell.value) + (cell.partial ? '*' : ''));
  function cellElement(tag, cell, key) {
   const el = document.createElement(tag);
-  el.textContent = display(cell);
+  if (cell.text && (key === 'FG' || key === 'FT')) {
+   const [made, attempted] = cell.text.split('/');
+   const slash = document.createElement('span');
+   slash.className = 'ratio-slash';
+   slash.textContent = '/';
+   el.append(made, slash, attempted);
+  } else {
+   el.textContent = display(cell);
+  }
   if (cell.value === null && !cell.text) el.classList.add('missing');
   if (key === 'PTS' && cell.value !== null) el.classList.add('points');
   if (cell.partial) el.title = 'Partial total: some weekly values have not been recorded.';
@@ -50,7 +58,8 @@
  function header() {
   const tr = $('table-head');tr.replaceChildren();
   [['Player','Player'],...columns].forEach(([key,label])=>{
-   const th=document.createElement('th');th.scope='col';th.setAttribute('aria-sort',sortKey===key && sortDirection ? (sortDirection===1?'ascending':'descending'):'none');
+   const th=document.createElement('th');th.scope='col';
+   if(sortKey===key&&sortDirection)th.setAttribute('aria-sort',sortDirection===1?'ascending':'descending');
    const button=document.createElement('button');button.type='button';button.title=label+' — sort';button.setAttribute('aria-label','Sort by '+label);
    button.textContent=key==='Player'?'PLAYER':key;
    if(sortKey===key&&sortDirection){const mark=document.createElement('span');mark.className='sort-indicator';mark.textContent=sortDirection===1?'▴':'▾';mark.setAttribute('aria-hidden','true');button.append(mark);}
@@ -71,11 +80,12 @@
   });
   $('season').setAttribute('aria-pressed',String(mode==='season'));$('weekly').setAttribute('aria-pressed',String(mode==='weekly'));$('week-control').hidden=false;
   $('week-select').disabled=mode==='season';
-  const currentWeek=weeks.find(w=>w.number===weekNumber);
-  $('week-label').textContent=mode==='season'?'--':weekLabel(currentWeek);
-  $('week-select').setAttribute('aria-label',mode==='season'?'Select week: --':'Select week: '+weekLabel(currentWeek));
-  [...$('week-options').children].forEach(option=>option.setAttribute('aria-selected',String(Number(option.dataset.week)===weekNumber)));
   const count=selected.filter(hasStats).length;
+  const currentWeek=weeks.find(w=>w.number===weekNumber);
+  const pickerLabel=mode==='season'?`${count} ${count===1?'Game':'Games'}`:weekLabel(currentWeek);
+  $('week-label').textContent=pickerLabel;
+  $('week-select').setAttribute('aria-label',mode==='season'?pickerLabel:'Select week: '+pickerLabel);
+  [...$('week-options').children].forEach(option=>option.setAttribute('aria-selected',String(Number(option.dataset.week)===weekNumber)));
   $('empty-note').hidden=count>0;
   $('empty-note').querySelector('p').textContent=count ? '' : (mode==='season'?'Ready for the first stat lines. Weeks 1 and 2 are set up. Stats and team totals will appear as weekly data is added.':`No stats entered for ${week?.label || 'this week'} yet. Unentered values are shown as blanks.`);
   $('table-caption').textContent=periodLabel+'; combined weekly statistics';
@@ -83,7 +93,7 @@
   visible.forEach(row=>{const tr=document.createElement('tr');const th=document.createElement('th');th.scope='row';th.textContent=row.name;tr.append(th);columns.forEach(([key])=>tr.append(cellElement('td',viewCell(row.cells,key),key)));body.append(tr);});
   const foot=$('table-foot');foot.replaceChildren();const tr=document.createElement('tr'),th=document.createElement('th');th.scope='row';th.textContent='TEAM TOTALS';tr.append(th);columns.forEach(([key])=>tr.append(cellElement('td',viewCell(total,key),key)));foot.append(tr);
   $('row-count').textContent=`${rs.length} players`;
-  $('announcement').textContent=`${periodLabel}. ${visible.length} players shown.`;
+  $('announcement').textContent=`${periodLabel}. ${mode==='season'?pickerLabel+' played. ':''}${visible.length} players shown.`;
  }
  function closeMenu(restoreFocus=false){
   $('week-options').hidden=true;$('week-select').setAttribute('aria-expanded','false');

@@ -231,6 +231,145 @@ window.TEAM_DATA = {
           "PF": 1
         }
       }
+    },
+    {
+      "number": 3,
+      "label": "Week 3",
+      "date": "2026-12-20",
+      "opponent": "@Milford",
+      "score": "20–35",
+      "stats": {
+        "Micah": {
+          "PTS": 4,
+          "FGM": 2,
+          "FGA": 8,
+          "FTM": 0,
+          "FTA": 2,
+          "OREB": 1,
+          "DREB": 3,
+          "STL": 3,
+          "BLK": 0,
+          "TOV": 2,
+          "PF": 1
+        },
+        "Leo": {
+          "PTS": 0,
+          "FGM": 0,
+          "FGA": 0,
+          "FTM": 0,
+          "FTA": 2,
+          "OREB": 1,
+          "DREB": 0,
+          "STL": 0,
+          "BLK": 0,
+          "TOV": 0,
+          "PF": 5
+        },
+        "Connor": {
+          "PTS": 0,
+          "FGM": 0,
+          "FGA": 4,
+          "FTM": 0,
+          "FTA": 0,
+          "OREB": 0,
+          "DREB": 4,
+          "STL": 1,
+          "BLK": 0,
+          "TOV": 1,
+          "PF": 4
+        },
+        "Will": {
+          "PTS": 0,
+          "FGM": 0,
+          "FGA": 2,
+          "FTM": 0,
+          "FTA": 0,
+          "OREB": 0,
+          "DREB": 2,
+          "STL": 0,
+          "BLK": 1,
+          "TOV": 1,
+          "PF": 0
+        },
+        "Cam": {
+          "PTS": 4,
+          "FGM": 2,
+          "FGA": 5,
+          "FTM": 0,
+          "FTA": 0,
+          "OREB": 0,
+          "DREB": 2,
+          "STL": 1,
+          "BLK": 0,
+          "TOV": 2,
+          "PF": 1
+        },
+        "Luca": {
+          "PTS": 0,
+          "FGM": 0,
+          "FGA": 3,
+          "FTM": 0,
+          "FTA": 0,
+          "OREB": 0,
+          "DREB": 1,
+          "STL": 0,
+          "BLK": 0,
+          "TOV": 0,
+          "PF": 0
+        },
+        "Jackson": {
+          "PTS": 0,
+          "FGM": 0,
+          "FGA": 5,
+          "FTM": 0,
+          "FTA": 0,
+          "OREB": 1,
+          "DREB": 3,
+          "STL": 0,
+          "BLK": 0,
+          "TOV": 2,
+          "PF": 0
+        },
+        "Zach": {
+          "PTS": 10,
+          "FGM": 4,
+          "FGA": 11,
+          "FTM": 2,
+          "FTA": 3,
+          "OREB": 0,
+          "DREB": 3,
+          "STL": 0,
+          "BLK": 0,
+          "TOV": 5,
+          "PF": 0
+        },
+        "Cooper": {
+          "PTS": 0,
+          "FGM": 0,
+          "FGA": 4,
+          "FTM": 0,
+          "FTA": 4,
+          "OREB": 2,
+          "DREB": 7,
+          "STL": 0,
+          "BLK": 0,
+          "TOV": 1,
+          "PF": 3
+        },
+        "Arjun": {
+          "PTS": 2,
+          "FGM": 1,
+          "FGA": 5,
+          "FTM": 0,
+          "FTA": 0,
+          "OREB": 0,
+          "DREB": 2,
+          "STL": 0,
+          "BLK": 0,
+          "TOV": 1,
+          "PF": 2
+        }
+      }
     }
   ]
 };
